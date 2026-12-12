@@ -41,6 +41,7 @@ jobs:
                 "fixtures/**",
                 "scripts/**",
                 ".golangci*",
+                ".goreleaser*",
                 "Taskfile*",
                 "Makefile"
               ],
