@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - id: paths
-        uses: kellen-miller/ci/.github/actions/changed-paths@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
+        uses: kellen-miller/ci/.github/actions/changed-paths@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
         with:
           filters: |
             {
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: kellen-miller/ci/.github/actions/go-lint@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
+      - uses: kellen-miller/ci/.github/actions/go-lint@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
         with:
           go-version-file: go.mod
           vulnerability-check: 'false'
@@ -129,7 +129,7 @@ jobs:
         os:
           - ubuntu-latest
           - macos-latest
-    uses: kellen-miller/ci/.github/workflows/go-test.yaml@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
+    uses: kellen-miller/ci/.github/workflows/go-test.yaml@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
     with:
       check-name: Package tests
       runner: ${{ matrix.os }}
