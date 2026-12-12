@@ -135,7 +135,6 @@ Temporary Items
 .apdisk
 
 ### Custom
-.tools/
 .worktrees/
 coverage.out
 dist/

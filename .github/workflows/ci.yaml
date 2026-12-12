@@ -42,7 +42,7 @@ jobs:
                 "scripts/**",
                 ".golangci*",
                 ".goreleaser*",
-                "Taskfile*",
+                "mise.toml",
                 "Makefile"
               ],
               "release": [
@@ -60,7 +60,7 @@ jobs:
                 "fixtures/**",
                 "scripts/**",
                 ".golangci*",
-                "Taskfile*",
+                "mise.toml",
                 "Makefile",
                 "release.config.cjs",
                 ".goreleaser*",
@@ -107,7 +107,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: node
       - name: Load semantic-release configuration
         run: node -e 'require("./release.config.cjs")'
       - name: Validate GoReleaser configuration
@@ -148,9 +150,17 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          go-version-file: go.mod
-          cache: true
+          install_args: go
+      - name: Cache Go modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+            ~/Library/Caches/go-build
+          key: go-${{ runner.os }}-${{ hashFiles('go.sum') }}
+          restore-keys: go-${{ runner.os }}-
       - name: Build
         run: go build -trimpath ./cmd/gctx

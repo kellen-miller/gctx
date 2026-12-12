@@ -1,0 +1,36 @@
+[tools]
+go = "1.26.12"
+node = "26.15.0"
+golangci-lint = "2.15.0"
+actionlint = "1.7.12"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.6.0"
+
+[tasks.fmt]
+description = "Format Go source with shared CI policy (needs CI_POLICY_REPO)"
+run = 'golangci-lint fmt --config "${CI_POLICY_REPO:?set CI_POLICY_REPO}/config/golangci.yaml"'
+
+[tasks.lint]
+description = "Run static and workflow checks (needs CI_POLICY_REPO)"
+run = [
+  'LINT_CONFIG="${CI_POLICY_REPO:?set CI_POLICY_REPO}/config/golangci.yaml" bash "$CI_POLICY_REPO/.github/actions/go-lint/format.sh"',
+  "go vet ./...",
+  'golangci-lint run --config "$CI_POLICY_REPO/config/golangci.yaml"',
+  "govulncheck ./...",
+  "actionlint",
+]
+
+[tasks.test]
+description = "Run tests with the race detector"
+env = { CGO_ENABLED = "1" }
+run = "go test -race ./..."
+
+[tasks.build]
+description = "Build the command"
+run = [
+  "mkdir -p dist",
+  "go build -trimpath -o dist/gctx ./cmd/gctx",
+]
+
+[tasks.check]
+description = "Run every local verification gate"
+depends = ["lint", "test", "build"]
