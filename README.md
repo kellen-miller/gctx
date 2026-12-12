@@ -200,14 +200,17 @@ export CI_POLICY_REPO="$(cd ../ci-policy && pwd)"
 mise run check
 ```
 
-`mise run fmt` also requires `CI_POLICY_REPO`. Neither task fetches or updates the
+Run `mise tasks` to list the available tasks, for example `lint:go`, `lint:vuln`,
+`test`, and `build`.
+
+`mise run fmt` and `mise run lint:go` also require `CI_POLICY_REPO` (or
+`--policy <dir>`). Neither task fetches or updates the
 policy checkout. Keep it at the pinned revision above for CI parity.
 
 Equivalent core commands after `mise install` are:
 
 ```sh
-LINT_CONFIG="$CI_POLICY_REPO/config/golangci.yaml" \
-  bash "$CI_POLICY_REPO/.github/actions/go-lint/format.sh"
+golangci-lint fmt --diff --config "$CI_POLICY_REPO/config/golangci.yaml"
 golangci-lint run --config "$CI_POLICY_REPO/config/golangci.yaml"
 go vet ./...
 go test -race ./...
