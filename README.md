@@ -188,26 +188,30 @@ Never print or copy the ADC JSON into logs; it contains credentials.
 
 ## Develop
 
-The root module contains only runtime dependencies. Pinned developer tools are
-installed under the ignored `.tools` directory. Formatting and linting use the
-same policy revision as CI. Prepare a separate policy checkout once:
+The root module contains only runtime dependencies. Install
+[mise](https://mise.jdx.dev) and run `mise install` to get the pinned developer
+tools (see `mise.toml`). Formatting and linting use the same policy revision as
+CI. Prepare a separate policy checkout once:
 
 ```sh
 git clone https://github.com/kellen-miller/ci.git ../ci-policy
 git -C ../ci-policy checkout --detach 9478f2f23f217048a86cb1916fb78b312f20afa7
 export CI_POLICY_REPO="$(cd ../ci-policy && pwd)"
-task check
+mise run check
 ```
 
-`task fmt` also requires `CI_POLICY_REPO`. Neither task fetches or updates the
+Run `mise tasks` to list the available tasks, for example `lint:go`, `lint:vuln`,
+`test`, and `build`.
+
+`mise run fmt` and `mise run lint:go` also require `CI_POLICY_REPO` (or
+`--policy <dir>`). Neither task fetches or updates the
 policy checkout. Keep it at the pinned revision above for CI parity.
 
-Equivalent core commands after `task tools` are:
+Equivalent core commands after `mise install` are:
 
 ```sh
-PATH="$PWD/.tools/bin:$PATH" LINT_CONFIG="$CI_POLICY_REPO/config/golangci.yaml" \
-  bash "$CI_POLICY_REPO/.github/actions/go-lint/format.sh"
-.tools/bin/golangci-lint run --config "$CI_POLICY_REPO/config/golangci.yaml"
+golangci-lint fmt --diff --config "$CI_POLICY_REPO/config/golangci.yaml"
+golangci-lint run --config "$CI_POLICY_REPO/config/golangci.yaml"
 go vet ./...
 go test -race ./...
 go build -trimpath ./...

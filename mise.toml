@@ -1,0 +1,47 @@
+[tools]
+go = "1.26.12"
+node = "26.15.0"
+golangci-lint = "2.15.0"
+actionlint = "1.7.12"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.6.0"
+
+[tasks.fmt]
+description = "Format Go source with the shared CI policy"
+usage = 'flag "--policy <dir>" env="CI_POLICY_REPO" required=#true help="Reviewed kellen-miller/ci checkout"'
+run = 'golangci-lint fmt --config "${usage_policy?}/config/golangci.yaml"'
+
+[tasks.lint]
+description = "Run every lint check"
+depends = ["lint:*"]
+
+[tasks."lint:go"]
+description = "Check formatting, go vet and golangci-lint with the shared CI policy"
+usage = 'flag "--policy <dir>" env="CI_POLICY_REPO" required=#true help="Reviewed kellen-miller/ci checkout"'
+run = [
+  'golangci-lint fmt --diff --config "${usage_policy?}/config/golangci.yaml"',
+  "go vet ./...",
+  'golangci-lint run --config "${usage_policy?}/config/golangci.yaml"',
+]
+
+[tasks."lint:vuln"]
+description = "Scan dependencies for known vulnerabilities"
+run = "govulncheck ./..."
+
+[tasks."lint:actions"]
+description = "Lint GitHub Actions workflows"
+run = "actionlint"
+
+[tasks.test]
+description = "Run tests with the race detector"
+env = { CGO_ENABLED = "1" }
+run = "go test -race ./..."
+
+[tasks.build]
+description = "Build the gctx binary into dist/"
+sources = ["go.mod", "go.sum", "**/*.go"]
+outputs = ["dist/gctx"]
+run = "go build -trimpath -o dist/gctx ./cmd/gctx"
+
+[tasks.check]
+description = "Run every local verification gate"
+depends = ["lint", "test", "build"]
