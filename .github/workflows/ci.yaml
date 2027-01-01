@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - id: paths
-        uses: kellen-miller/ci/.github/actions/changed-paths@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
+        uses: kellen-miller/ci/.github/actions/changed-paths@6c5800af2dff71a413e467d1745b35ca339f8f29 # v3.1.0
         with:
           filters: |
             {
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: kellen-miller/ci/.github/actions/go-lint@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
+      - uses: kellen-miller/ci/.github/actions/go-lint@6c5800af2dff71a413e467d1745b35ca339f8f29 # v3.1.0
         with:
           go-version-file: go.mod
           vulnerability-check: 'false'
@@ -107,7 +107,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
           install_args: node
       - name: Load semantic-release configuration
@@ -129,7 +129,7 @@ jobs:
         os:
           - ubuntu-latest
           - macos-latest
-    uses: kellen-miller/ci/.github/workflows/go-test.yaml@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
+    uses: kellen-miller/ci/.github/workflows/go-test.yaml@6c5800af2dff71a413e467d1745b35ca339f8f29 # v3.1.0
     with:
       check-name: Package tests
       runner: ${{ matrix.os }}
@@ -150,7 +150,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Go
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
         with:
           install_args: go
       - name: Cache Go modules
